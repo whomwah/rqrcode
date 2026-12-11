@@ -242,7 +242,6 @@ module RQRCode
         # height and width dependent on offset and QR complexity
         width = (@qrcode.module_count * module_size) + (2 * offset_x)
         height = (@qrcode.module_count * module_size) + (2 * offset_y)
-        dimension = [width, height].max
         # use dimensions differently if we are using a viewBox
         dimensions_attr = viewbox ? %(viewBox="0 0 #{width} #{height}") : %(width="#{width}" height="#{height}")
 
@@ -264,7 +263,7 @@ module RQRCode
         if fill
           # Prefix hexadecimal colors unless using a named color (symbol)
           fill = "##{fill}" unless fill.is_a?(Symbol)
-          output_tag.result.unshift %(<rect width="#{dimension}" height="#{dimension}" x="0" y="0" fill="#{fill}"/>)
+          output_tag.result.unshift %(<rect width="#{width}" height="#{height}" x="0" y="0" fill="#{fill}"/>)
         end
 
         if standalone

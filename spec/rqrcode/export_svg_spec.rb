@@ -106,6 +106,12 @@ describe "Export::SVG" do
         offset_y: 20
       )).to eq(AS_SVG10)
     end
+
+    it "sizes the background rect to asymmetric dimensions when embedded" do
+      svg = RQRCode::QRCode.new("test").as_svg(fill: "ffffff", offset_x: 15, offset_y: 25, standalone: false)
+
+      expect(svg).to start_with('<rect width="261" height="281" x="0" y="0" fill="#ffffff"/>')
+    end
   end
 
   context "with shape_rendering option" do
