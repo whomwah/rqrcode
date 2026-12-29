@@ -60,8 +60,8 @@ module RQRCode
           output << row
         end
 
-        # count the row width so we can add quiet zone rows
-        width = output.first.scan(fill_character).length
+        # calculate row width in modules so we can add quiet zone rows
+        width = @qrcode.modules.length + (quiet_zone_size * 2)
 
         quiet_row = light + fill_character * width + normal
         quiet_rows = quiet_row * quiet_zone_size
